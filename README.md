@@ -1,47 +1,32 @@
-# Portfólio Pessoal - Guilherme Torres
+# Portfólio | Guilherme Torres
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+Portfólio profissional de **Guilherme Torres**, desenvolvedor Front-end baseado em São Paulo. Reúne aplicações interativas no navegador, ferramentas desktop e projetos comerciais responsivos.
 
-Um portfólio de desenvolvedor front-end de página única (single-page) construído do zero, focado em um design moderno, responsivo e com efeitos de "glassmorphism".
+**Acesse online:** [gtorres73.github.io/Portifolio](https://gtorres73.github.io/Portifolio/)
 
-## 📖 Sobre o Projeto
+## Projetos em destaque
 
-Este é o meu portfólio pessoal, um lugar centralizado para mostrar no que venho trabalhando e minhas habilidades como Desenvolvedor Front End.
+- **[Simulador Arquitetônico 3D e Alvenaria](https://gtorres73.github.io/planta-3d-casa/):** Passeio 3D em primeira pessoa com Three.js, colisão de paredes, minimapa, comparação de 3 layouts, planta técnica imprimível em SVG/PDF, cálculo de blocos estruturais e testes com Vitest.
+- **[DeckFlow (v1.2.10)](https://github.com/gtorres73/deckflow-releases/releases/latest):** Aplicativo desktop Windows em Electron com dois decks simultâneos do YouTube, crossfader em tempo real, importação de URLs do Spotify, FFmpeg e auto-updater via GitHub Releases.
+- **[Boss Burguer](https://gtorres73.github.io/boss-burguer/):** Cardápio digital responsivo para hamburgueria gourmet.
+- **[Oiishi Sushi](https://gtorres73.github.io/Oiishi-Sushi/):** Vitrine digital mobile-first para restaurante japonês.
 
-A ideia foi criar uma interface limpa, moderna e que fosse direto ao ponto, usando um design "dark" como padrão e efeitos de vidro fosco (`backdrop-filter`) para dar profundidade aos elementos da página.
+## Tecnologias e padrão técnico
 
-## ✨ Funcionalidades Principais
+- **HTML5 Semântico:** Landmarks (`header`, `nav`, `main`, `section`, `footer`), skip link, navegação responsiva com Popover API nativa e controle de estado via `aria-current="page"`.
+- **CSS Moderno:** Custom properties, Grid/Flexbox responsivos, `prefers-reduced-motion`, Scroll-Driven Animations com `view()` e fallback progressivo via `IntersectionObserver`.
+- **JavaScript Vanilla (ES Modules):** Medição dinâmica da barra de navegação com `ResizeObserver`, filtro acessível de projetos e validação acessível no formulário de contato via WhatsApp.
 
-* **Design Responsivo:** Totalmente adaptável para desktops, tablets e celulares.
-* **Navegação Suave:** Experiência de página única com `scroll-behavior: smooth`.
-* **Efeito Glassmorphism:** Uso de transparência e `backdrop-filter: blur()` em cards e na barra de navegação para um visual moderno.
-* **Formulário de Contato via WhatsApp:** Um formulário simples que coleta o nome e a mensagem e envia diretamente para o meu WhatsApp.
-* **CSS Moderno:** O projeto utiliza variáveis CSS (Custom Properties) para fácil manutenção de temas, além de Flexbox e Grid para layouts.
-* **Links Diretos:** Acesso rápido ao meu GitHub e LinkedIn diretamente do cabeçalho.
+## Como rodar localmente
 
-## 🛠️ Tecnologias Utilizadas
+```bash
+git clone https://github.com/gtorres73/Portifolio.git
+cd Portifolio
+npx serve .
+```
 
-* **HTML5:** Para a estrutura semântica do site.
-* **CSS3:** Para toda a estilização, responsividade e efeitos visuais.
-* **JavaScript (Vanilla):** Para a funcionalidade do formulário de contato.
+## Contato
 
-## ☕ Como Rodar
-
-Não tem mistério. Por ser um projeto estático (só HTML, CSS e JS), você não precisa de um servidor:
-
-1.  Clone este repositório:
-    ```bash
-    git clone [https://github.com/seu-usuario/seu-repositorio.git](https://github.com/seu-usuario/seu-repositorio.git)
-    ```
-2.  Abra o arquivo `index.html` no seu navegador favorito.
-
-E pronto!
-
-## 👨‍💻 Autor
-
-Feito por **Guilherme Torres**.
-
-* [LinkedIn](https://www.linkedin.com/in/guilherme-torres-285272275/)
-* [GitHub](https://github.com/gtorres73)
+- [LinkedIn](https://www.linkedin.com/in/guilherme-torres-285272275/)
+- [GitHub](https://github.com/gtorres73)
+- [WhatsApp](https://wa.me/5511954805011)

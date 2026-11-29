@@ -1,139 +1,394 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles/styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
-    <title>Portifolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Guilherme Torres, desenvolvedor Front-end em São Paulo. Aplicações web interativas, 3D com Three.js, ferramentas desktop e sites comerciais.">
+  <title>Guilherme Torres | Desenvolvedor Front-end</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/styles.css">
+  <script type="module" src="./scripts/main.js"></script>
 </head>
 
 <body>
-    <div class="particulas">
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
 
-    </div>
-    <nav class="navegacao">
-        <ul class="menu">
-            <li>
-                <a href="#inicio" class="menu-link">Inicio</a>
-            </li>
-            <li>
-                <a href="#sobre" class="menu-link">Sobre</a>
-            </li>
-            <li>
-                <a href="#projetos" class="menu-link">Projetos</a>
-            </li>
-            <li>
-                <a href="#contato" class="menu-link">Contato</a>
-            </li>
+  <header class="site-header" id="topo">
+    <div class="header-inner">
+      <a class="site-logo" href="#inicio">Guilherme Torres</a>
+
+      <nav class="site-nav" aria-label="Navegação principal">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#projetos" data-section="projetos">Projetos</a></li>
+          <li><a href="#sobre" data-section="sobre">Sobre</a></li>
+          <li><a href="#contato" data-section="contato">Contato</a></li>
+          <li><a href="https://github.com/gtorres73" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         </ul>
-    </nav>
-    <main id="inicio" class="cabecalho">
-        <img src="img/avatar.png" alt="" class="foto-perfil">
-        <h1><span>&lt;/</span>Guilherme Torres<span>&gt;</span></h1>
-        <p class="cabecalho-texto">Dev Front End</p>
+      </nav>
+    </div>
+  </header>
 
+  <main id="conteudo-principal">
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="container hero-copy">
+        <h1 id="hero-titulo" class="hero-title">Interfaces web, 3D e software para uso real.</h1>
+        <p class="hero-subtitle">
+          Desenvolvedor Front-end em São Paulo. Construo aplicações interativas no navegador, ferramentas desktop e sites comerciais pensados para funcionar.
+        </p>
+        <div class="hero-action">
+          <a class="btn-primary" href="#projetos">Explorar projetos</a>
+        </div>
+      </div>
 
-    </main>
-    <section id="sobre" class="sobre">
-        <h2 class="sobre-title">Sobre Mim</h2>
-        <div class="sobre-caixa">
-            <p class="sobre-texto">
-                Gosto de transformar código em experiências visuais que fazem sentido e funcionam bem. Trabalho com
-                HTML, CSS e JavaScript, e estou sempre explorando novas formas de deixar a web mais bonita, rápida e
-                acessível.
+      <div class="container">
+        <figure class="hero-stage">
+          <img
+            src="./img/planta-3d-showcase.png"
+            alt="Visualização isométrica 3D de planta residencial com linhas técnicas sobre superfície escura"
+            width="1376"
+            height="768"
+            fetchpriority="high"
+            decoding="async"
+          >
+          <figcaption class="hero-stage-caption">
+            <span>Destaque técnico: Simulador Arquitetônico 3D e Quantitativo de Alvenaria</span>
+            <a class="inline-link inline-link-light" href="https://gtorres73.github.io/planta-3d-casa/" target="_blank" rel="noopener noreferrer">
+              Abrir passeio 3D ao vivo
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="projects-section" id="projetos" aria-labelledby="projetos-titulo">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="projetos-titulo" class="section-title">Projetos selecionados</h2>
+
+          <fieldset class="filter-group">
+            <legend class="visually-hidden">Filtrar projetos por categoria</legend>
+            <div class="segmented-control">
+              <label class="segment-option">
+                <input type="radio" name="project-filter" value="all" checked>
+                <span>Todos</span>
+              </label>
+              <label class="segment-option">
+                <input type="radio" name="project-filter" value="engineering">
+                <span>Engenharia e Apps</span>
+              </label>
+              <label class="segment-option">
+                <input type="radio" name="project-filter" value="commercial">
+                <span>Sites comerciais</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <p class="filter-status visually-hidden" role="status" aria-live="polite" id="filter-status"></p>
+
+        <article class="feature-spread reveal" data-category="engineering">
+          <div class="feature-media">
+            <img
+              src="./img/planta-3d-showcase.png"
+              alt="Modelo 3D arquitetônico residencial com grade técnica e marcações de dimensão"
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <div class="feature-body">
+            <p class="meta-line">Three.js · Vite · Vitest · SVG e PDF</p>
+            <h3 class="feature-title">Simulador Arquitetônico 3D e Alvenaria</h3>
+            <p class="feature-desc">
+              Aplicação web criada para transformar especificações de obra em visualização navegável antes da execução. Inclui passeio em primeira pessoa com colisão de paredes, minimapa, comparação entre três layouts de reforma, geração de planta técnica imprimível em SVG ou PDF e cálculo automático da primeira fiada de blocos com testes automatizados em Vitest.
             </p>
+            <div class="action-row">
+              <a class="btn-primary" href="https://gtorres73.github.io/planta-3d-casa/" target="_blank" rel="noopener noreferrer">
+                Abrir passeio 3D
+              </a>
+              <a class="inline-link" href="https://github.com/gtorres73/planta-3d-casa" target="_blank" rel="noopener noreferrer">
+                Ver código no GitHub
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="ink-band" data-category="engineering">
+        <div class="container">
+          <article class="feature-spread feature-spread-reversed reveal">
+            <div class="feature-media">
+              <img
+                src="./img/deckflow-showcase.png"
+                alt="Interface escura do software desktop DeckFlow com dois decks de áudio e crossfader central"
+                width="1376"
+                height="768"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="feature-body">
+              <p class="meta-line meta-line-light">Electron · JavaScript · FFmpeg · Auto-Updater</p>
+              <h3 class="feature-title">DeckFlow: Mixer Desktop para DJ e Transmissão</h3>
+              <p class="feature-desc">
+                Software desktop para Windows construído em Electron com dois decks simultâneos do YouTube, crossfader em tempo real, importação por URL do Spotify, processamento de áudio com FFmpeg, instalador NSIS próprio e atualizações automáticas publicadas via GitHub Releases (versão atual 1.2.10).
+              </p>
+              <div class="action-row">
+                <a class="btn-primary btn-primary-light" href="https://github.com/gtorres73/deckflow-releases/releases/latest" target="_blank" rel="noopener noreferrer">
+                  Baixar versão mais recente
+                </a>
+                <a class="inline-link inline-link-light" href="https://github.com/gtorres73/deckflow-releases" target="_blank" rel="noopener noreferrer">
+                  Ver notas de versão
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
-    </section>
-    <section class="projetos" id="projetos">
-        <h2 class="projeto-titulo">Meus Projetos</h2>
-        <div class="projetos-caixa">
+      </div>
 
-            <div class="projetos-card">
-                <a href="https://gtorres73.github.io/projeto-login2/" target="_blank"><img src="img/login.png"
-                        alt="projeto login" class="projeto-imagem"></a>
-                <div class="caixa-texto-projeto">
-                    <div>
-                        <h3 class="info-projetos">Pagina de Login Moderna</h3>
-                        <p class="paragrafo-projeto">"Solução de login intuitiva com feedback visual interativo, design
-                            transparente e navegação otimizada."</p>
-                    </div>
-                    <div class="botoes-projeto">
-                        <a href="#" target="_blank" class="botao-projeto">GitHub</a>
-                        <a href="https://gtorres73.github.io/projeto-login2/" target="_blank"
-                            class="botao-projeto">Prévia</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="projetos-card">
-                <img src="img/oishii.png" alt="Projeto Oiishi Sushi" class="projeto-imagem">
-                <div class="caixa-texto-projeto">
-                    <div>
-                        <h3 class="info-projetos">Oiishi Sushi</h3>
-                        <p class="paragrafo-projeto">Este projeto é uma página web para o restaurante "Oiishi-Sushi",
-                            apresentando um design moderno e totalmente responsivo. O site foi criado para exibir o
-                            cardápio e facilitar o acesso a informações importantes do restaurante</p>
-                    </div>
-                    <div class="botoes-projeto">
-                        <a href="https://github.com/gtorres73/Oiishi-Sushi" target="_blank" class="botao-projeto">GitHub</a>
-                        <a href="https://gtorres73.github.io/Oiishi-Sushi/" target="_blank" class="botao-projeto">Prévia</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="projetos-card">
-                <img src="img/boss-burguer.png" alt="em breve" class="projeto-imagem">
-                <div class="caixa-texto-projeto">
-                    <div>
-                        <h3 class="info-projetos">Boss Burguer</h3>
-                        <p class="paragrafo-projeto">Projeto web completo para a hamburgueria gourmet "Boss Burger", com foco na criação de uma identidade de marca forte e
-                        sofisticada. O site é totalmente responsivo e foi desenvolvido para proporcionar uma experiência de usuário premium,
-                        desde a navegação até a apresentação impactante do cardápio digital.</p>
-                    </div>
-                    <div class="botoes-projeto">
-                        <a href="https://github.com/gtorres73/boss-burguer" target="_blank" class="botao-projeto">GitHub</a>
-                        <a href="https://gtorres73.github.io/boss-burguer/" target="_blank" class="botao-projeto">Prévia</a>
-                    </div>
-                </div>
-            </div>
-
+      <div class="container commercial-wrap" data-category="commercial">
+        <div class="commercial-header">
+          <h3 class="subsection-title">Projetos comerciais</h3>
+          <p class="subsection-note">Interfaces responsivas voltadas para cardápio digital e conversão de negócios locais.</p>
         </div>
-    </section>
-    <section class="contato" id="contato">
-        <h2 class="contatos-titulo">Entre em Contato Comigo</h2>
-        <form action="" class="formulario-contato" id="forumulario" onsubmit="enviarwhats(event)">
-            <div class="grupo-form">
-                <input placeholder="Nome" class="campo-form" id="nome">
+
+        <div class="commercial-grid">
+          <article class="gallery-item reveal" data-category="commercial">
+            <div class="gallery-media">
+              <img
+                src="./img/boss-burguer-showcase.png"
+                alt="Notebook exibindo o site responsivo da hamburgueria Boss Burguer sobre superfície de concreto"
+                width="1376"
+                height="768"
+                loading="lazy"
+                decoding="async"
+              >
             </div>
-            <div class="grupo-form">
-                <textarea placeholder="Digite Sua Mensagem" class="campo-form" id="mensagem"></textarea>
+            <div class="gallery-body">
+              <p class="meta-line">HTML · CSS · JavaScript · Responsivo</p>
+              <h4 class="gallery-title">Boss Burguer</h4>
+              <p class="gallery-desc">
+                Página comercial para hamburgueria gourmet com identidade visual própria, navegação fluida entre categorias e cardápio adaptado para telas móveis.
+              </p>
+              <div class="action-row">
+                <a class="btn-primary" href="https://gtorres73.github.io/boss-burguer/" target="_blank" rel="noopener noreferrer">
+                  Abrir site
+                </a>
+                <a class="inline-link" href="https://github.com/gtorres73/boss-burguer" target="_blank" rel="noopener noreferrer">
+                  GitHub
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
             </div>
-            <button type="submit" class="botao-form">Enviar Whatsapp</button>
-        </form>
-    </section>
-    <script>
-        function enviarwhats(event) {
-            event.preventDefault()
-            const nome = document.getElementById('nome').value;
-            const mensagem = document.getElementById('mensagem').value;
-            const telefone = '5511954805011'
-            const texto = `Olá me chamo ${nome}, ${mensagem}`
-            const msgFormatada = encodeURIComponent(texto)
-            const url = `https://wa.me/${telefone}?text=${msgFormatada}`
+          </article>
 
-            window.open(url, 'blank_')
-        }
-
-    </script>
-
-    <footer id="footer">
-        <div class="footer-caixa">
-            <p class="footer-text">Desenvolvido por Guilherme Torres</p>
+          <article class="gallery-item reveal" data-category="commercial">
+            <div class="gallery-media">
+              <img
+                src="./img/oishii-sushi-showcase.png"
+                alt="Notebook e smartphone exibindo o site responsivo do restaurante Oiishi Sushi"
+                width="1376"
+                height="768"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="gallery-body">
+              <p class="meta-line">HTML · CSS · JavaScript · Mobile-First</p>
+              <h4 class="gallery-title">Oiishi Sushi</h4>
+              <p class="gallery-desc">
+                Vitrine digital para restaurante japonês focada em apresentação clara de pratos, leitura rápida no celular e acesso direto às informações de atendimento.
+              </p>
+              <div class="action-row">
+                <a class="btn-primary" href="https://gtorres73.github.io/Oiishi-Sushi/" target="_blank" rel="noopener noreferrer">
+                  Abrir site
+                </a>
+                <a class="inline-link" href="https://github.com/gtorres73/Oiishi-Sushi" target="_blank" rel="noopener noreferrer">
+                  GitHub
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
-    </footer>
+      </div>
+    </section>
 
+    <section class="about-section" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="container">
+        <h2 id="sobre-titulo" class="section-title">Sobre mim</h2>
+
+        <div class="about-grid">
+          <div class="about-story">
+            <p>
+              Sou desenvolvedor Front-end baseado na região metropolitana de São Paulo (Itapevi). Combino base sólida de HTML, CSS, JavaScript e Git com fluxo assistido por inteligência artificial para transformar problemas práticos em software funcionando.
+            </p>
+            <p>
+              Nos últimos meses saí de projetos iniciais de estudo para aplicações reais completas: visualização arquitetônica 3D no navegador, automações de desktop e empacotamento de aplicativos Windows com atualização automática.
+            </p>
+            <div class="credential-links">
+              <a class="inline-link" href="https://cursos.alura.com.br/user/guitorres73/fullCertificate/6ac33b771be9a42cf9211940c8af3dfe" target="_blank" rel="noopener noreferrer">
+                Certificado completo Alura (Front-end, Git e IA)
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a class="inline-link" href="https://www.linkedin.com/in/guilherme-torres-285272275/" target="_blank" rel="noopener noreferrer">
+                Perfil e formações DIO no LinkedIn
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <ul class="capability-list">
+            <li class="capability-row">
+              <h3>Interfaces Web e Landing Pages</h3>
+              <p>HTML semântico, CSS moderno responsivo, acessibilidade, performance de carregamento e integração direta com canais de venda como WhatsApp.</p>
+            </li>
+            <li class="capability-row">
+              <h3>Aplicações Interativas e 3D</h3>
+              <p>JavaScript ES6+, consumo de APIs REST, Three.js no navegador, geração dinâmica de SVG técnico e testes automatizados com Vitest.</p>
+            </li>
+            <li class="capability-row">
+              <h3>Ferramentas Desktop e Automações</h3>
+              <p>Empacotamento com Electron e Vite, scripts de automação, extensões de navegador e distribuição contínua via GitHub Releases.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contato" aria-labelledby="contato-titulo">
+      <div class="container">
+        <h2 id="contato-titulo" class="section-title">Vamos conversar</h2>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p class="contact-lead">
+              Aberto para projetos freelance (sites comerciais, landing pages e ferramentas web sob medida) e oportunidades como Desenvolvedor Front-end Júnior.
+            </p>
+
+            <dl class="direct-channels">
+              <div class="channel-row">
+                <dt>WhatsApp</dt>
+                <dd>
+                  <a class="inline-link" href="https://wa.me/5511954805011" target="_blank" rel="noopener noreferrer">
+                    +55 (11) 95480-5011
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </dd>
+              </div>
+              <div class="channel-row">
+                <dt>LinkedIn</dt>
+                <dd>
+                  <a class="inline-link" href="https://www.linkedin.com/in/guilherme-torres-285272275/" target="_blank" rel="noopener noreferrer">
+                    linkedin.com/in/guilherme-torres
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </dd>
+              </div>
+              <div class="channel-row">
+                <dt>GitHub</dt>
+                <dd>
+                  <a class="inline-link" href="https://github.com/gtorres73" target="_blank" rel="noopener noreferrer">
+                    github.com/gtorres73
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <form id="contact-form" class="contact-form" aria-labelledby="contato-titulo" novalidate>
+            <div class="form-field">
+              <label for="nome">Seu nome <span aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="nome"
+                name="nome"
+                autocomplete="name"
+                enterkeyhint="next"
+                required
+                aria-describedby="nome-erro"
+              >
+              <p class="field-error" id="nome-erro" role="alert"></p>
+            </div>
+
+            <fieldset class="form-fieldset">
+              <legend>Assunto (opcional)</legend>
+              <div class="radio-stack">
+                <label class="radio-option">
+                  <input type="radio" name="projeto" value="Site comercial">
+                  <span>Site comercial</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="projeto" value="Aplicação web ou ferramenta">
+                  <span>Aplicação web ou ferramenta</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="projeto" value="Vaga ou freela">
+                  <span>Vaga ou freela</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-field">
+              <label for="mensagem">Mensagem <span aria-hidden="true">*</span></label>
+              <textarea
+                id="mensagem"
+                name="mensagem"
+                rows="4"
+                enterkeyhint="done"
+                required
+                aria-describedby="mensagem-ajuda mensagem-erro"
+              ></textarea>
+              <span class="field-hint" id="mensagem-ajuda">Descreva brevemente o projeto, vaga ou dúvida.</span>
+              <p class="field-error" id="mensagem-erro" role="alert"></p>
+            </div>
+
+            <button type="submit" class="btn-primary btn-submit">Enviar pelo WhatsApp</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">Guilherme Torres</p>
+        <p class="footer-note">São Paulo, Brasil. Código aberto e produtos digitais.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Links do rodapé">
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+        <a href="https://github.com/gtorres73" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/guilherme-torres-285272275/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#inicio">Voltar ao topo</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 
 </html>
